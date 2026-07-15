@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de Prompts Pedagógicos | Universidad de Ecatepec</title>
+  <meta name="description" content="Herramienta avanzada para docentes de la Universidad de Ecatepec. Diseña planeaciones, exámenes y actividades de aprendizaje con prompts optimizados para Inteligencia Artificial.">
+  
+  <!-- SEO Meta Tags -->
+  <meta property="og:title" content="Generador de Prompts Pedagógicos | Universidad de Ecatepec">
+  <meta property="og:description" content="Crea prompts profesionales de forma instantánea para planificar tus clases y diseñar evaluaciones.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+  <!-- Decorative background elements -->
+  <div class="bg-blur bg-blur-1"></div>
+  <div class="bg-blur bg-blur-2"></div>
+
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-icon">
+          <!-- Graduation Cap SVG Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/>
+            <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Universidad de Ecatepec</h1>
+          <p>Portal del Docente • Asistente de Prompts IA</p>
+        </div>
+      </div>
+      
+      <button id="theme-toggle" class="btn-icon" aria-label="Cambiar tema visual" title="Cambiar tema">
+        <!-- Sun Icon (for dark theme active) -->
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <!-- Moon Icon (for light theme active) -->
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+      </button>
+    </header>
+
+    <main class="app-main">
+      <section class="intro-section">
+        <h2>Optimizador de Prompts Educativos</h2>
+        <p>Genera instrucciones estructuradas y efectivas para obtener el mejor rendimiento de modelos de IA (Gemini, ChatGPT, Claude) en tus planeaciones y evaluaciones académicas.</p>
+      </section>
+
+      <div class="grid-layout">
+        <!-- Form Column -->
+        <section class="card form-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="step-badge">1</span>
+              <h3>Configurar Actividad</h3>
+            </div>
+            <p class="card-subtitle">Define las variables de tu planeación académica</p>
+          </div>
+          
+          <form id="prompt-form" novalidate>
+            <!-- Field 1: Materia -->
+            <div class="form-group">
+              <label for="materia">
+                <span class="label-text">Materia / Asignatura</span>
+                <span class="required-indicator">*</span>
+              </label>
+              <div class="input-wrapper">
+                <span class="input-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
+                </span>
+                <input type="text" id="materia" name="materia" placeholder="Ej. Cálculo Diferencial, Psicología General" required autocomplete="off">
+              </div>
+              <span class="error-message" id="error-materia">Por favor, escribe el nombre de la materia.</span>
+            </div>
+
+            <!-- Field 2: Nivel Escolar -->
+            <div class="form-group">
+              <label for="nivel">
+                <span class="label-text">Nivel Escolar</span>
+                <span class="required-indicator">*</span>
+              </label>
+              <div class="input-wrapper">
+                <span class="input-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+                </span>
+                <select id="nivel" name="nivel" required>
+                  <option value="" disabled selected>Selecciona el nivel escolar</option>
+                  <option value="preparatoria">Preparatoria (Educación Media Superior)</option>
+                  <option value="licenciatura_escolarizada">Licenciatura Escolarizada (Presencial)</option>
+                  <option value="licenciatura_onl">Licenciatura ONL (En Línea)</option>
+                  <option value="maestrias">Maestrías (Posgrado)</option>
+                </select>
+              </div>
+              <span class="error-message" id="error-nivel">Por favor, selecciona un nivel escolar.</span>
+            </div>
+
+            <!-- Field 3: Tema -->
+            <div class="form-group">
+              <label for="tema">
+                <span class="label-text">Tema o Unidad de Aprendizaje</span>
+                <span class="required-indicator">*</span>
+              </label>
+              <div class="input-wrapper">
+                <span class="input-icon align-top">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                </span>
+                <textarea id="tema" name="tema" rows="2" placeholder="Ej. Leyes de Newton, Teoría del delito, Inteligencia emocional en las organizaciones" required></textarea>
+              </div>
+              <span class="error-message" id="error-tema">Por favor, define el tema o temas principales.</span>
+            </div>
+
+            <!-- Field 4: Tipo de Actividad -->
+            <div class="form-group">
+              <label for="tipo_actividad">
+                <span class="label-text">Tipo de Actividad Requerida</span>
+                <span class="required-indicator">*</span>
+              </label>
+              <div class="input-wrapper">
+                <span class="input-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </span>
+                <select id="tipo_actividad" name="tipo_actividad" required>
+                  <option value="" disabled selected>Selecciona el tipo de entregable</option>
+                  <option value="planeacion">Planeación Didáctica Detallada</option>
+                  <option value="actividad_aula">Actividad de Aprendizaje para Alumnos</option>
+                  <option value="examen_evaluacion">Examen / Instrumento de Evaluación (Rúbricas)</option>
+                  <option value="dinamica_grupal">Dinámica de Integración y Debate</option>
+                </select>
+              </div>
+              <span class="error-message" id="error-tipo_actividad">Por favor, selecciona el tipo de actividad.</span>
+            </div>
+
+            <button type="submit" id="btn-generate" class="btn btn-primary">
+              <span class="btn-text">Generar Prompt Optimizado</span>
+              <span class="btn-spinner"></span>
+              <span class="btn-icon-right">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275Z"/></svg>
+              </span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Result Column -->
+        <section class="card result-card" id="result-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="step-badge">2</span>
+              <h3>Prompt Optimizado</h3>
+            </div>
+            <p class="card-subtitle">Copie este prompt y péguelo en su IA preferida</p>
+          </div>
+          
+          <div class="result-placeholder" id="result-placeholder">
+            <div class="placeholder-animation">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                <path d="M12 8v4M12 16h.01"/>
+              </svg>
+            </div>
+            <p>Complete el formulario de la izquierda y haga clic en <strong>Generar Prompt</strong> para ver y copiar el prompt estructurado para su IA.</p>
+          </div>
+
+          <div class="result-content hidden" id="result-content">
+            <div class="prompt-box-wrapper">
+              <div class="prompt-badge">Metodología Pedagógica CO-STAR</div>
+              <textarea id="prompt-output" class="prompt-textarea" readonly aria-label="Prompt de IA generado" placeholder="El prompt generado aparecerá aquí..."></textarea>
+            </div>
+
+            <div class="result-actions">
+              <button id="btn-copy" class="btn btn-secondary">
+                <span class="copy-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                </span>
+                <span class="success-icon hidden">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span id="btn-copy-text">Copiar al Portapapeles</span>
+              </button>
+            </div>
+
+            <div class="pedagogical-tips">
+              <h4>💡 Sugerencias de aplicación:</h4>
+              <ul id="pedagogical-tips-list">
+                <!-- Pedagogical tips will be loaded dynamically by app.js based on selected options -->
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <p>Desarrollado para el fortalecimiento del cuerpo docente de la <strong>Universidad de Ecatepec</strong>.</p>
+      <p class="copyright">&copy; 2026. Todos los derechos reservados.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
